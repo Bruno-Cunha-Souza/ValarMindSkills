@@ -100,7 +100,7 @@ The plugin ships a composable two-row statusline:
 
 ```
 feature/auth-refactor | 1842 | 612
-Fable 5.1  high | context: 89% 179k/200k | 76 | 64
+Fable 5.1  high | context: 89% 179k/200k | 5h: 76% | 7d: 64%
 ```
 
 - Row 1: git branch (purple, underlined), lines added (green) and removed (red) in the session.
