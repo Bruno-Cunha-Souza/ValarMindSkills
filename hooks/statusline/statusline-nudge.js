@@ -25,7 +25,7 @@ if (settings?.statusLine) process.exit(0);
 const command = `bash "${path.join(__dirname, 'statusline.sh')}"`;
 process.stdout.write(
   'STATUSLINE SETUP NEEDED: valarmindskills plugin includes a composable statusline ' +
-  '(obsidian-brain badge + context window usage, e.g. [OBSIDIAN-BRAIN] 42% 420k/1M). Not configured yet. ' +
+  '(context window usage, e.g. context: 42% 420k/1M). Not configured yet. ' +
   'To enable, add to ' + settingsPath + ': ' +
   '"statusLine": { "type": "command", "command": ' + JSON.stringify(command) + ' }'
 );

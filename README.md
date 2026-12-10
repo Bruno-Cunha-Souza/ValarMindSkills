@@ -86,7 +86,7 @@ claude --plugin-dir /path/to/ValarMindSkills
 
 #### Obsidian Brain (on by default when vault detected)
 
-Token-efficient session-memory for any project whose `CLAUDE.md` or `AGENTS.md` references an Obsidian vault. The `SessionStart` hook auto-detects the vault, writes a flag file at `~/.claude/.obsidian-brain-active`, and injects a one-time digest pointing the agent at the brain index. With no vault detected, the hook silently clears the flag and the statusline badge hides — no posture, no noise.
+Token-efficient session-memory for any project whose `CLAUDE.md` or `AGENTS.md` references an Obsidian vault. The `SessionStart` hook auto-detects the vault, writes a flag file at `~/.claude/.obsidian-brain-active`, and injects a one-time digest pointing the agent at the brain index. With no vault detected, the hook silently clears the flag — no posture, no noise.
 
 - `/valarmindskills:obsidian-brain on` (or bare `/valarmindskills:obsidian-brain`) — re-enable for the current session
 - `/valarmindskills:obsidian-brain off` — disable for the current session
@@ -96,9 +96,7 @@ Disable persistently via `OBSIDIAN_BRAIN_DEFAULT_MODE=off` in your environment, 
 
 #### Statusline
 
-The plugin ships a composable statusline that combines the obsidian-brain badge with the current context window usage (e.g. `42% 420k/1M`, color-coded by threshold):
-
-- `[OBSIDIAN-BRAIN]` — roxo (cor 99 ≈ #875FFF, próxima do roxo Obsidian), hidden when no vault is detected or the user opted out.
+The plugin ships a composable statusline that shows the current context window usage (e.g. `context: 42% 420k/1M`, color-coded by threshold).
 
 `scripts/install-plugin-claude.sh` configures it automatically: it adds `statusLine` to `~/.claude/settings.json` (creating the file if needed, backing it up if it already exists). If `statusLine` is already set to a different command, the installer leaves it untouched and prints both values so you can choose. Set `VALARMIND_SKIP_STATUSLINE=1` to opt out, or remove it manually. If the plugin was installed without the script and `statusLine` is missing, a `SessionStart` hook hands the agent this snippet so it can offer to set it up:
 
@@ -263,7 +261,7 @@ Skills are invoked with `/slug` in the Agent Panel message editor (e.g. `/code-r
 
 - **Obsidian-brain** — no auto-detection without hooks; invoke `/obsidian-brain` when needed.
 
-Because there is no hook layer, `OBSIDIAN_BRAIN_DEFAULT_MODE` does not apply here. Zed has no custom statusline either, so there is no badge.
+Because there is no hook layer, `OBSIDIAN_BRAIN_DEFAULT_MODE` does not apply here.
 
 Skills hot-reload (no restart). Instructions are read per thread, so open a new thread after install.
 
@@ -304,7 +302,6 @@ hooks/
     statusline.sh                   <- composer (entry registered in settings.json)
     statusline-nudge.js             <- SessionStart hint when statusLine is not configured
     segments/
-      obsidian-brain.sh             <- obsidian-brain badge segment (roxo)
       context.sh                    <- context window usage segment
 skills/
   <slug>/
