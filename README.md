@@ -96,7 +96,15 @@ Disable persistently via `OBSIDIAN_BRAIN_DEFAULT_MODE=off` in your environment, 
 
 #### Statusline
 
-The plugin ships a composable statusline that shows the current context window usage (e.g. `context: 42% 420k/1M`, color-coded by threshold).
+The plugin ships a composable two-row statusline:
+
+```
+feature/auth-refactor | 1842 | 612
+Fable 5.1  high | context: 89% 179k/200k | 76 | 64
+```
+
+- Row 1: git branch (purple, underlined), lines added (green) and removed (red) in the session.
+- Row 2: model and effort level, context window usage (color-coded by threshold), and 5-hour / 7-day rate-limit usage in percent. Rate limits show only when Claude Code sends them.
 
 `scripts/install-plugin-claude.sh` configures it automatically: it adds `statusLine` to `~/.claude/settings.json` (creating the file if needed, backing it up if it already exists). If `statusLine` is already set to a different command, the installer leaves it untouched and prints both values so you can choose. Set `VALARMIND_SKIP_STATUSLINE=1` to opt out, or remove it manually. If the plugin was installed without the script and `statusLine` is missing, a `SessionStart` hook hands the agent this snippet so it can offer to set it up:
 
@@ -107,7 +115,7 @@ The plugin ships a composable statusline that shows the current context window u
 }
 ```
 
-The statusline is built from independent segments under `hooks/statusline/segments/` — additional segments can be added there without touching the hooks.
+The statusline is built from independent segments under `hooks/statusline/segments/`; `ROWS` in `statusline.sh` sets which segments go on each row.
 
 ---
 
@@ -302,7 +310,11 @@ hooks/
     statusline.sh                   <- composer (entry registered in settings.json)
     statusline-nudge.js             <- SessionStart hint when statusLine is not configured
     segments/
+      git.sh                        <- git branch segment
+      lines.sh                      <- lines added/removed segment
+      model.sh                      <- model + effort segment
       context.sh                    <- context window usage segment
+      rate-limits.sh                <- 5h / 7d rate-limit usage segment
 skills/
   <slug>/
     SKILL.md                <- skill definition (YAML frontmatter + Markdown instructions)
